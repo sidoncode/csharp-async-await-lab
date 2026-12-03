@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="AsyncLab.Console/AsyncLab.Console.csproj" />
+  <Project Path="AsyncLab.Core/AsyncLab.Core.csproj" />
+  <Project Path="AsyncLab.Gui/AsyncLab.Gui.csproj" />
+  <Project Path="AsyncLab.Tests/AsyncLab.Tests.csproj" />
+</Solution>

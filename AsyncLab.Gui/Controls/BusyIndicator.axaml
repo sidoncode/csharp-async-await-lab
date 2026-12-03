@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AsyncLab.Gui.Controls.BusyIndicator"
+             x:Name="Root">
+    <!--
+      A reusable USER CONTROL: a small piece of UI with its own XAML + code-behind that can be
+      dropped into any window like a built-in control.
+
+      WHAT:    a bordered panel with a message, a progress bar and a percentage.
+      WHY:     the lab objective is "use user controls to provide visual feedback during
+               long-running operations". Packaging the feedback UI as a control means any
+               window can show it with one line of XAML and three bindable properties.
+      OBSERVE: nothing in here knows about CustomerService. The window feeds it data
+               (IsBusy / Message / Progress). That separation is what makes it reusable.
+
+      The bindings use "#Root.Property", meaning "the Property on the element named Root"
+      (the UserControl itself), so the XAML talks to the StyledProperties in the code-behind.
+    -->
+    <Border IsVisible="{Binding #Root.IsBusy}"
+            Padding="16" CornerRadius="8"
+            Background="#22808080" BorderBrush="#66808080" BorderThickness="1">
+        <StackPanel Spacing="8">
+            <TextBlock Text="{Binding #Root.Message}" FontWeight="SemiBold" />
+            <ProgressBar Minimum="0" Maximum="100" Height="14"
+                         Value="{Binding #Root.Progress}"
+                         IsIndeterminate="{Binding #Root.IsIndeterminate}" />
+            <TextBlock Text="{Binding #Root.ProgressText}" Opacity="0.7" FontSize="12" />
+        </StackPanel>
+    </Border>
+</UserControl>

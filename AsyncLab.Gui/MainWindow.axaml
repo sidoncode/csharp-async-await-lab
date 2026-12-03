@@ -1,0 +1,47 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:AsyncLab.Gui.Controls"
+        x:Class="AsyncLab.Gui.MainWindow"
+        Width="560" Height="640"
+        Title="Async / Await Lab">
+    <!--
+      The window uses the BusyIndicator user control by declaring its XML namespace
+      (xmlns:controls) and dropping <controls:BusyIndicator/> in like any built-in control.
+    -->
+    <StackPanel Margin="20" Spacing="12">
+        <TextBlock Text="Async / Await Lab" FontSize="22" FontWeight="Bold" />
+
+        <!--
+          THE LIVENESS CLOCK.
+          OBSERVE: a timer updates this text 10x per second on the UI thread. If the UI thread
+          is free, it ticks. If the UI thread is blocked, it stops. It is a lie detector for
+          blocking code.
+        -->
+        <Border Padding="10" CornerRadius="6" Background="#22808080">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="UI thread alive?" />
+                <TextBlock x:Name="ClockText" FontFamily="Menlo,Consolas,monospace" FontWeight="Bold" />
+            </StackPanel>
+        </Border>
+
+        <WrapPanel>
+            <Button x:Name="BlockingButton" Content="Load (blocking)" Click="BlockingButton_Click" Margin="0,0,8,8" />
+            <Button x:Name="AsyncButton"    Content="Load (async)"    Click="AsyncButton_Click"    Margin="0,0,8,8" />
+            <Button x:Name="ErrorButton"    Content="Load (async, fails)" Click="ErrorButton_Click" Margin="0,0,8,8" />
+            <Button x:Name="CancelButton"   Content="Cancel" IsEnabled="False" Click="CancelButton_Click" Margin="0,0,8,8" />
+        </WrapPanel>
+
+        <controls:BusyIndicator x:Name="Busy" />
+
+        <TextBlock x:Name="StatusText" Text="Ready." />
+
+        <TextBlock Text="Customers" FontWeight="SemiBold" />
+        <ListBox x:Name="CustomerList" Height="240">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                    <TextBlock Text="{Binding}" />
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </StackPanel>
+</Window>
