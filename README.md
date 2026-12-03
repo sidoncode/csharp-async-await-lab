@@ -162,7 +162,7 @@ Key idea for Part A: **`async` / `await` lets a method pause without holding a t
 <details>
 <summary>Show solution</summary>
 
-Change the signature from `public Task<Customer> LoadCustomerAsync(int index)` to:
+Replace the whole stub method with:
 
 ```csharp
     public async Task<Customer> LoadCustomerAsync(int index)
@@ -195,6 +195,8 @@ Change the signature from `public Task<Customer> LoadCustomerAsync(int index)` t
 
 <details>
 <summary>Show solution</summary>
+
+Replace the whole method with this version (it is how the method looks after this step):
 
 ```csharp
     public async Task<List<Customer>> LoadCustomersAsync(
@@ -235,6 +237,8 @@ Change the signature from `public Task<Customer> LoadCustomerAsync(int index)` t
 
 <details>
 <summary>Show solution</summary>
+
+Replace the whole method with this version (it is how the method looks after this step):
 
 ```csharp
     public async Task<List<Customer>> LoadCustomersAsync(
@@ -280,7 +284,7 @@ Change the signature from `public Task<Customer> LoadCustomerAsync(int index)` t
 <details>
 <summary>Show solution</summary>
 
-Add one line inside the loop, right after `percent` is calculated:
+Here is the method after this step. The only new line is `progress?.Report(percent);`, right after `percent` is calculated:
 
 ```csharp
     public async Task<List<Customer>> LoadCustomersAsync(
@@ -330,6 +334,8 @@ Add one line inside the loop, right after `percent` is calculated:
 
 <details>
 <summary>Show solution</summary>
+
+Replace the whole method with this version (it is how the method looks after this step):
 
 ```csharp
     public async Task<List<Customer>> LoadCustomersAsync(
@@ -762,6 +768,8 @@ And **replace** the five plain properties with:
 
 <details>
 <summary>Show solution</summary>
+
+Replace both stub methods (`Begin` and `End`) with:
 
 ```csharp
     /// <summary>Convenience: show the indicator in its initial "no percentage known yet" state.</summary>
